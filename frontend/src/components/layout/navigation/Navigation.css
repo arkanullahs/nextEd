@@ -56,14 +56,11 @@
 }
 
 .navbar.home-nav {
-    padding-inline: max(24px, calc((100% - 1184px) / 2));
-    background: #fff;
-    border-bottom: 1px solid #dde2e8;
+    padding-inline: max(6vw, calc((100% - 1192px) / 2));
+    background-color: #f8f2e8;
 }
-.home-nav .brand-text { font-family: inherit; }
-.home-nav .navbar-collapse { background: #fff; }
-.home-nav [lang=bn] { font-family: Hind, sans-serif; }
-.home-nav .nav-signup { background: #ffcf39; color: #182335 !important; border-radius: 6px; padding-inline: 16px !important; }
+.home-nav.scrolled, .home-nav .navbar-collapse.show, .home-nav .navbar-collapse.collapsing { background-color: #fbf9f4; }
+.home-nav .nav-link:hover { color: #865108; }
 
 @media (max-width: 767px) {
     .navbar {

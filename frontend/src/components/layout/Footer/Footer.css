@@ -4,8 +4,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  background: #182335;
-  color: #edf4ed;
+  background: #1a1a1a;
+  color: #fbf9f4;
   padding: 1.5rem max(5vw, calc((100% - 1160px) / 2));
 }
 .nexted-footer nav { display: flex; gap: 1.25rem; }

@@ -95,7 +95,7 @@ const Navigation = () => {
             <Navbar.Collapse id="basic-navbar-nav">
                 <Nav className="ml-auto">
                     {location.pathname === '/' && (
-                        <Nav.Link href="#sample-lessons" lang="bn">নমুনা পাঠ</Nav.Link>
+                        <Nav.Link href="#sample-lessons">Try a lesson</Nav.Link>
                     )}
                     {isLoggedIn ? (
                         <>
@@ -125,7 +125,7 @@ const Navigation = () => {
                                 <FontAwesomeIcon icon={faSignInAlt} className="nav-icon" />
                                 <span className="nav-text">Login</span>
                             </Nav.Link>
-                            <Nav.Link as={Link} to="/signup" className="nav-signup" eventKey="signup">
+                            <Nav.Link as={Link} to="/signup" eventKey="signup">
                                 <FontAwesomeIcon icon={faUserPlus} className="nav-icon" />
                                 <span className="nav-text">Sign Up</span>
                             </Nav.Link>

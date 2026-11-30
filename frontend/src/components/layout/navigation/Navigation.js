@@ -10,6 +10,7 @@ import './Navigation.css';
 const apiUrl = process.env.REACT_APP_API_URL;
 
 const Navigation = () => {
+    const [menuOpen, setMenuOpen] = useState(false);
     const [scrolling, setScrolling] = useState(false);
     const [isMobileView, setIsMobileView] = useState(window.innerWidth <= 767);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -80,6 +81,9 @@ const Navigation = () => {
         <Navbar
             variant="light"
             expand="md"
+            collapseOnSelect
+            expanded={menuOpen}
+            onToggle={setMenuOpen}
             className={`menu ${location.pathname === '/' ? 'home-nav' : ''} ${scrolling ? 'scrolled' : ''} ${isMobileView ? 'mobile-view' : ''}`}
             fixed="top"
         >
@@ -87,44 +91,44 @@ const Navigation = () => {
                 <img alt="" src={logo} width="30" height="30" />
                 <span className="brand-text">NextEd</span>
             </Navbar.Brand>
-            <Navbar.Toggle aria-controls="basic-navbar-nav" />
+            <Navbar.Toggle aria-controls="basic-navbar-nav" aria-expanded={menuOpen} />
             <Navbar.Collapse id="basic-navbar-nav">
                 <Nav className="ml-auto">
                     {location.pathname === '/' && (
-                        <a href="#sample-lessons" className="nav-link" lang="bn">নমুনা পাঠ</a>
+                        <Nav.Link href="#sample-lessons" lang="bn">নমুনা পাঠ</Nav.Link>
                     )}
                     {isLoggedIn ? (
                         <>
                             {localStorage.getItem('userRole') === 'teacher' ? (
-                                <Link to="/teacher-dashboard" className="nav-link">
+                                <Nav.Link as={Link} to="/teacher-dashboard" eventKey="teacher-dashboard">
                                     <FontAwesomeIcon icon={faHome} className="nav-icon" />
                                     <span className="nav-text">Dashboard</span>
-                                </Link>
+                                </Nav.Link>
                             ) : (
-                                <Link to="/student-dashboard" className="nav-link">
+                                <Nav.Link as={Link} to="/student-dashboard" eventKey="student-dashboard">
                                     <FontAwesomeIcon icon={faHome} className="nav-icon" />
                                     <span className="nav-text">Dashboard</span>
-                                </Link>
+                                </Nav.Link>
                             )}
-                            <Nav.Link onClick={handleLogout}>
+                            <Nav.Link onClick={handleLogout} eventKey="logout">
                                 <FontAwesomeIcon icon={faSignOutAlt} className="nav-icon" />
                                 <span className="nav-text">Logout</span>
                             </Nav.Link>
-                            <Link className="nav-link" to="/profile">
+                            <Nav.Link as={Link} to="/profile" eventKey="profile">
                                 <FontAwesomeIcon icon={faUser} className="nav-icon" />
                                 <span className="nav-text">{userName || 'Profile'} {localStorage.getItem('userRole') === 'student' && userRole ? `• ${userRole}` : ''}</span>
-                            </Link>
+                            </Nav.Link>
                         </>
                     ) : (
                         <>
-                            <Link to="/login" className="nav-link">
+                            <Nav.Link as={Link} to="/login" eventKey="login">
                                 <FontAwesomeIcon icon={faSignInAlt} className="nav-icon" />
                                 <span className="nav-text">Login</span>
-                            </Link>
-                            <Link to="/signup" className="nav-link nav-signup">
+                            </Nav.Link>
+                            <Nav.Link as={Link} to="/signup" className="nav-signup" eventKey="signup">
                                 <FontAwesomeIcon icon={faUserPlus} className="nav-icon" />
                                 <span className="nav-text">Sign Up</span>
-                            </Link>
+                            </Nav.Link>
                         </>
                     )}
                 </Nav>

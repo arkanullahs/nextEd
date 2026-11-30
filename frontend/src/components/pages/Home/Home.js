@@ -60,14 +60,6 @@ const Home = () => {
     { name: 'Course F', students: 2390, rating: 3800 },
   ];
 
-  const companyLogos = [
-    { name: 'Google', logo: 'https://www.freepnglogos.com/uploads/google-logo-png/google-logo-png-suite-everything-you-need-know-about-google-newest-0.png' },
-    { name: 'Facebook', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Meta-Logo.png' },
-    { name: 'Tesla', logo: 'https://upload.wikimedia.org/wikipedia/commons/e/e8/Tesla_logo.png' },
-    { name: 'HU', logo: 'https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg' },
-    { name: 'Microsoft', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Microsoft_logo_%282012%29.svg/1920px-Microsoft_logo_%282012%29.svg.png' },
-  ];
-
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#82ca9d'];
 
   const features = [
@@ -131,17 +123,6 @@ const Home = () => {
         </div>
       </header>
 
-      <section className="trusted-by">
-        <h6>AS FEATURED IN</h6>
-        <div className="logo-container">
-          {companyLogos.map((company, index) => (
-            <div key={index}>
-              <img src={company.logo} alt={`${company.name} logo`} className="company-logo" />
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="features frosty-glass">
         <h2>Enhance Your Learning Experience</h2>
         <p className="featuretext">Our platform offers a variety of features to support your educational journey:</p>
@@ -162,7 +143,7 @@ const Home = () => {
       </section>
 
       <section className="metrics frosty-glass">
-        <h2>Our Platform Insights</h2>
+        <h2>Course analytics (sample data)</h2>
         <div className="chart-container">
           <div className="chart-card glass-card">
             <h3>Student Growth & Course Offerings</h3>

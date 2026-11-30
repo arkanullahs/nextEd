@@ -112,17 +112,11 @@ section {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-.metrics,
-.trusted-by-section {
+.metrics {
     background-color: #f8f2e8;
     padding: 200px;
     text-align: center;
     margin: 0px 0;
-}
-
-.trusted-by-section img {
-    margin: 0 20px;
-    vertical-align: middle;
 }
 
 h2 {
@@ -185,14 +179,6 @@ h2 {
     font-weight: 500;
 }
 
-/* Trusted By Section */
-.trusted-by {
-    text-align: center;
-    padding: 20px 25px;
-    background-color: #faf7f0;
-    border-radius: 10px;
-}
-
 h6 {
     color: var(--dark-grey);
     letter-spacing: 1px;
@@ -202,23 +188,6 @@ h6 {
     font-family: Inter, sans-serif;
     font-size: 12px;
     position: relative;
-}
-
-.logo-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 200px;
-    padding-bottom: 70px;
-    padding-top: 20px;
-}
-
-.company-logo {
-    max-width: 130px;
-    max-height: 90px;
-    width: 130px;
-    height: 80px;
-    object-fit: contain;
 }
 
 /* Features Section */
@@ -352,16 +321,6 @@ h6 {
         grid-template-columns: 1fr;
     }
 
-    .logo-container {
-        gap: 15px;
-        flex-wrap: wrap;
-    }
-
-    .company-logo {
-        width: 80px;
-        height: 40px;
-    }
-
     .features {
         padding: 40px 20px;
     }
@@ -370,8 +329,7 @@ h6 {
         grid-template-columns: 1fr;
     }
 
-    .metrics,
-    .trusted-by-section {
+    .metrics {
         padding: 40px 20px;
     }
 
@@ -383,9 +341,6 @@ h6 {
         min-width: 300px;
     }
 
-    .trusted-by {
-        padding: 5px 10px;
-    }
 }
 
 @media (max-width: 480px) {
@@ -420,13 +375,4 @@ h6 {
         font-size: 1rem;
     }
 
-    .logo-container {
-        gap: 15px;
-    }
-
-    .company-logo {
-        width: 60px;
-        height: 30px;
-        gap: 50px;
-    }
 }

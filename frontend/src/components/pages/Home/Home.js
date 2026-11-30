@@ -1,206 +1,84 @@
-import React, { useState, useEffect } from 'react';
-import { LineChart, Line, BarChart, Bar, PieChart, Pie, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell } from 'recharts';
-import "./Home.css"
-import { useHistory } from 'react-router-dom';
-import { Video, Clock, HelpCircle, Award } from 'react-feather';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowDown, ArrowRight, BookOpen, Code, Layers, BarChart2, Video } from 'react-feather';
+import classroom from './live-class.webp';
+import './Home.css';
 
-const Home = () => {
-  const [loading, setLoading] = useState(true);
-  const history = useHistory();
+const lessons = [
+  { id: 'web', topic: 'ওয়েব ডেভেলপমেন্ট', title: 'HTML দিয়ে প্রথম ওয়েব পেজ', icon: Code,
+    description: 'একটি শিরোনাম আর একটি অনুচ্ছেদ থেকে পেজের কাঠামো চিনুন।' },
+  { id: 'design', topic: 'ডিজাইন', title: 'আলো দিয়ে রং তৈরি', icon: Layers,
+    description: 'লাল, সবুজ আর নীল আলো মিশিয়ে দেখুন পর্দায় রং কীভাবে বদলায়।' },
+  { id: 'data', topic: 'ডেটা অ্যানালিসিস', title: 'তিনটি মান থেকে গড় বের করুন', icon: BarChart2,
+    description: 'একটি ছোট উদাহরণে সংখ্যার যোগফল আর গড়ের সম্পর্ক দেখুন।' }
+];
+const lights = ['লাল', 'সবুজ', 'নীল'];
+const mixNames = ['কালো', 'লাল', 'সবুজ', 'হলুদ', 'নীল', 'ম্যাজেন্টা', 'সায়ান', 'সাদা'];
 
-  useEffect(() => {
-    // Check if the page is already loaded
-    if (document.readyState === 'complete') {
-      setLoading(false);
-    } else {
-      // If not, wait for the window.onload event
-      window.addEventListener('load', () => {
-        setLoading(false);
-      });
-    }
+function LightMix() {
+  const [mask, setMask] = useState(3);
+  const hex = '#' + lights.map((_, index) => (mask & (1 << index)) ? 'FF' : '00').join('');
+  return <div className="mix-demo">
+    <p>সুইচগুলো চাপুন। তিনটি আলো একসঙ্গে জ্বললে কী হয়?</p>
+    <div className="mix-switches" role="group" aria-label="আলোর সুইচ">{lights.map((light, i) =>
+      <button type="button" key={light} aria-pressed={Boolean(mask & (1 << i))}
+        onClick={() => setMask(current => current ^ (1 << i))}>{light}</button>)}</div>
+    <output aria-live="polite"><i aria-hidden="true" style={{backgroundColor:hex}} />{mixNames[mask]} <code>{hex}</code></output>
+  </div>;
+}
 
-    // Cleanup function to remove the event listener
-    return () => {
-      window.removeEventListener('load', () => {
-        setLoading(false);
-      });
-    };
-  }, []);
+function LessonBody({ id }) {
+  if (id === 'design') return <LightMix />;
+  if (id === 'web') return <div><p><code>&lt;h1&gt;</code> দিয়ে প্রধান শিরোনাম আর <code>&lt;p&gt;</code> দিয়ে অনুচ্ছেদ লেখা হয়।</p>
+    <pre><code>{'<h1>আমার প্রথম পেজ</h1>\n<p>আজ আমি HTML শিখছি।</p>'}</code></pre></div>;
+  return <div><p>তিন দিনে আপনি ১০, ২০ ও ৩০ মিনিট পড়েছেন। দৈনিক গড় জানতে মোট মিনিটকে দিনের সংখ্যা দিয়ে ভাগ করুন।</p>
+    <p className="mean-example">(১০ + ২০ + ৩০) ÷ ৩ = <strong>২০ মিনিট</strong></p></div>;
+}
 
-  const handleStudentDashboard = () => {
-    history.push('/student-dashboard');
-  };
+function LessonCover({ id }) {
+  return <div className={'lesson-cover cover-' + id} aria-hidden="true">
+    {id === 'web' && <><span className="cover-sub">WEB DEVELOPMENT</span><strong>&lt;html&gt;</strong><i className="code-lines" /></>}
+    {id === 'design' && <><span className="cover-sub">COLOUR THEORY</span><i className="colour-wheels"><b /><b /><b /></i></>}
+    {id === 'data' && <><span className="cover-sub">DATA ANALYSIS</span><span className="data-bars"><i /><i /><i /></span><strong>x̄</strong></>}
+  </div>;
+}
 
-  const handleTeacherDashboard = () => {
-    history.push('/signup');
-  };
-
-  const lineChartData = [
-    { name: 'Jan', students: 4000, courses: 2400 },
-    { name: 'Feb', students: 3000, courses: 1398 },
-    { name: 'Mar', students: 9800, courses: 2000 },
-    { name: 'Apr', students: 3908, courses: 2780 },
-    { name: 'May', students: 4800, courses: 1890 },
-    { name: 'Jun', students: 3800, courses: 2390 },
-  ];
-
-  const pieChartData = [
-    { name: 'Technology', value: 400 },
-    { name: 'Language', value: 300 },
-    { name: 'Business', value: 300 },
-    { name: 'Arts', value: 200 },
-  ];
-
-  const barChartData = [
-    { name: 'Course A', students: 4000, rating: 2400 },
-    { name: 'Course B', students: 3000, rating: 1398 },
-    { name: 'Course C', students: 2000, rating: 9800 },
-    { name: 'Course D', students: 2780, rating: 3908 },
-    { name: 'Course E', students: 1890, rating: 4800 },
-    { name: 'Course F', students: 2390, rating: 3800 },
-  ];
-
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#82ca9d'];
-
-  const features = [
-    {
-      title: 'Live Classes',
-      description: 'Engage in real-time with expert instructors and fellow learners. Participate in interactive discussions and gain hands-on experience. Stay connected with peers through live Q&A sessions.',
-      icon: <Video />,
-      color: '#F7E2E2'
-    },
-    {
-      title: 'Self-Paced Learning',
-      description: 'Learn at your own speed with our flexible course structure. Access materials anytime, anywhere, and progress at your convenience. Balance your learning with personal and professional commitments.',
-      icon: <Clock />,
-      color: '#D6EBF5'
-    },
-    {
-      title: 'Interactive Quizzes',
-      description: 'Test your knowledge with fun and challenging assessments. Receive instant feedback and track your progress. Reinforce your learning through practical, scenario-based questions.',
-      icon: <HelpCircle />,
-      color: '#D0EDD6'
-    },
-    {
-      title: 'Certificate Programs',
-      description: 'Earn recognized certifications to boost your career. Validate your skills and enhance your resume. Join a community of certified professionals and expand your network.',
-      icon: <Award />,
-      color: '#EECFFE'
-    }
-  ];
-
-  if (loading) {
-    return (
-      <div className="loading-spinner">
-        <div className="spinner"></div>
-      </div>
-    );
-  }
-
+export default function Home() {
+  const [topic, setTopic] = useState('all');
+  const visible = topic === 'all' ? lessons : lessons.filter(item => item.id === topic);
   return (
-    <div className="home">
-      <header className="hero frosty-glass">
-        <div className="hero-content">
-          <h1>বাংলাদেশ শিখবে, লাইভে!</h1>
-          <p>স্কিল শেখার মাধ্যমে বদলে ফেলুন নিজের ভবিষ্যৎ</p>
-          <div className="hero-actions">
-            <button
-              className="btn btn-primary frosty-button"
-              onClick={handleStudentDashboard}
-            >
-              শেখা শুরু করুন
-            </button>
-            <button
-              className="btn btn-secondary frosty-button"
-              onClick={handleTeacherDashboard}
-            >
-              শেখানো শুরু করুন
-            </button>
+    <div className="nexted-home" lang="bn">
+      <header className="nexted-banner">
+        <div className="banner-copy">
+          <h1>ঘরে বসেই <span>লাইভ ক্লাস</span></h1>
+          <p>শিক্ষকের সঙ্গে শিখুন, পরে ভিডিও পাঠ দেখে ঝালিয়ে নিন। ওয়েব, ডিজাইন আর ডেটার ছোট্ট একটি পাঠ আজই করে দেখুন।</p>
+          <div className="nexted-actions">
+            <Link to="/signup" className="nexted-primary">শেখা শুরু করুন <ArrowRight size={18} aria-hidden="true" /></Link>
+            <a href="#sample-lessons">নমুনা পাঠ দেখুন <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
+          <div className="banner-formats"><span><Video size={16} /> লাইভ ক্লাস</span><span><BookOpen size={16} /> ভিডিও পাঠ</span></div>
         </div>
-        <div className="hero-image">
-          <img src="https://cdn.ostad.app/public/upload/2024-02-18T10-44-42.948Z-2dsdss.webp" alt="E-learning illustration" />
-        </div>
+        <img className="classroom-photo" src={classroom} width="1100" height="619" alt="ল্যাপটপে অনলাইন ক্লাস দেখে খাতায় নোট নিচ্ছেন একজন শিক্ষার্থী" />
       </header>
-
-      <section className="features frosty-glass">
-        <h2>Enhance Your Learning Experience</h2>
-        <p className="featuretext">Our platform offers a variety of features to support your educational journey:</p>
-        <div className="feature-cards">
-          {features.map((feature, index) => (
-            <div key={index} className="feature-card frosty-card">
-              <div className="feature-card-header">
-                <div className="icon-background" style={{ backgroundColor: feature.color }}>
-                  {feature.icon}
-                </div>
-                <div className="digit">{`0${index + 1}`}</div>
-              </div>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-            </div>
-          ))}
+      <section id="sample-lessons" className="sample-library" aria-labelledby="library-title">
+        <div className="library-title"><div><h2 id="library-title">বিনামূল্যে নমুনা পাঠ</h2><p>অ্যাকাউন্ট ছাড়াই পছন্দের বিষয়টি খুলে দেখুন।</p></div>
+          <Link to="/student-dashboard">শিক্ষার্থীর ড্যাশবোর্ড <ArrowRight size={16} /></Link></div>
+        <div className="topic-filters" role="group" aria-label="বিষয় বেছে নিন">
+          <button type="button" aria-pressed={topic === 'all'} onClick={() => setTopic('all')}>সব পাঠ</button>
+          {lessons.map(({id,topic:label,icon:Icon}) => <button type="button" key={id} aria-pressed={topic === id} onClick={() => setTopic(id)}><Icon size={16} aria-hidden="true" />{label}</button>)}
         </div>
+        <div className="lesson-shelf">{visible.map(lesson => (
+          <article key={lesson.id} className="lesson-card">
+            <LessonCover id={lesson.id} />
+            <div className="lesson-info"><h3>{lesson.title}</h3><p>{lesson.description}</p></div>
+            <details><summary><span className="open-label">পাঠ খুলুন</span><span className="close-label">পাঠ বন্ধ করুন</span><ArrowDown size={16} /></summary>
+              <div className="lesson-body"><LessonBody id={lesson.id} /></div>
+            </details>
+          </article>
+        ))}</div>
       </section>
-
-      <section className="metrics frosty-glass">
-        <h2>Course analytics (sample data)</h2>
-        <div className="chart-container">
-          <div className="chart-card glass-card">
-            <h3>Student Growth & Course Offerings</h3>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={lineChartData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis yAxisId="left" />
-                <YAxis yAxisId="right" orientation="right" />
-                <Tooltip />
-                <Legend />
-                <Line yAxisId="left" type="monotone" dataKey="students" stroke="#8884d8" activeDot={{ r: 8 }} />
-                <Line yAxisId="right" type="monotone" dataKey="courses" stroke="#82ca9d" />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="chart-card glass-card">
-            <h3>Course Category Distribution</h3>
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={pieChartData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  outerRadius={80}
-                  fill="#8884d8"
-                  dataKey="value"
-                >
-                  {pieChartData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="chart-card glass-card">
-            <h3>Course Popularity and Ratings</h3>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={barChartData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis yAxisId="left" orientation="left" stroke="#8884d8" />
-                <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" />
-                <Tooltip />
-                <Legend />
-                <Bar yAxisId="left" dataKey="students" fill="#8884d8" />
-                <Bar yAxisId="right" dataKey="rating" fill="#82ca9d" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </section>
+      <div className="teaching-link"><div><h2>কোর্স শেখাতে চান?</h2><p>পাঠ সাজান এবং নিজের লাইভ ক্লাসের সময় ঠিক করুন।</p></div>
+        <Link to="/signup?role=teacher">শিক্ষক হিসেবে শুরু করুন <ArrowRight size={16} /></Link></div>
     </div>
   );
-};
-
-export default Home;
+}

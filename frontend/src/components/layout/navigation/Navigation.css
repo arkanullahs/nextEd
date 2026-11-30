@@ -55,6 +55,16 @@
     background-color: #fff;
 }
 
+.navbar.home-nav {
+    padding-inline: max(24px, calc((100% - 1184px) / 2));
+    background: #fff;
+    border-bottom: 1px solid #dde2e8;
+}
+.home-nav .brand-text { font-family: inherit; }
+.home-nav .navbar-collapse { background: #fff; }
+.home-nav [lang=bn] { font-family: Hind, sans-serif; }
+.home-nav .nav-signup { background: #ffcf39; color: #182335 !important; border-radius: 6px; padding-inline: 16px !important; }
+
 @media (max-width: 767px) {
     .navbar {
         padding: 4%;

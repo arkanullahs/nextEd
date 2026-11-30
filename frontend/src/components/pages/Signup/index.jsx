@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useHistory, useLocation } from "react-router-dom";
 import styles from "./styles.module.css";
 import { FaUser, FaEnvelope, FaLock, FaUserGraduate } from 'react-icons/fa';
 
@@ -9,7 +9,8 @@ function Signup() {
 	const [lastName, setLastName] = useState("");
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
-	const [role, setRole] = useState("student");
+	const { search } = useLocation();
+	const [role, setRole] = useState(() => new URLSearchParams(search).get("role") === "teacher" ? "teacher" : "student");
 	const [error, setError] = useState("");
 	const [isLoading, setIsLoading] = useState(false);
 	const history = useHistory();
@@ -114,6 +115,7 @@ function Signup() {
 					<div className={styles.inputWrapper}>
 						<FaUserGraduate className={styles.inputIcon} />
 						<select
+							aria-label="Account type"
 							value={role}
 							onChange={handleRoleChange}
 							className={styles.input}

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useHistory, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Navbar, Nav } from 'react-bootstrap';
 import axios from 'axios';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -81,26 +80,19 @@ const Navigation = () => {
         <Navbar
             variant="light"
             expand="md"
-            className={`menu ${scrolling ? 'scrolled' : ''} ${isMobileView ? 'mobile-view' : ''}`}
+            className={`menu ${location.pathname === '/' ? 'home-nav' : ''} ${scrolling ? 'scrolled' : ''} ${isMobileView ? 'mobile-view' : ''}`}
             fixed="top"
         >
-            <Link to="/">
-                <Navbar.Brand>
-                    <motion.img
-                        whileHover={{ rotate: 180 }}
-                        transition={{ duration: 1 }}
-                        alt="logo"
-                        src={logo}
-                        width="30"
-                        height="30"
-                        className="d-inline-block align-top mx-2"
-                    />
-                    <span className="brand-text">NextEd</span>
-                </Navbar.Brand>
-            </Link>
+            <Navbar.Brand as={Link} to="/">
+                <img alt="" src={logo} width="30" height="30" />
+                <span className="brand-text">NextEd</span>
+            </Navbar.Brand>
             <Navbar.Toggle aria-controls="basic-navbar-nav" />
             <Navbar.Collapse id="basic-navbar-nav">
                 <Nav className="ml-auto">
+                    {location.pathname === '/' && (
+                        <a href="#sample-lessons" className="nav-link" lang="bn">নমুনা পাঠ</a>
+                    )}
                     {isLoggedIn ? (
                         <>
                             {localStorage.getItem('userRole') === 'teacher' ? (
@@ -129,7 +121,7 @@ const Navigation = () => {
                                 <FontAwesomeIcon icon={faSignInAlt} className="nav-icon" />
                                 <span className="nav-text">Login</span>
                             </Link>
-                            <Link to="/signup" className="nav-link">
+                            <Link to="/signup" className="nav-link nav-signup">
                                 <FontAwesomeIcon icon={faUserPlus} className="nav-icon" />
                                 <span className="nav-text">Sign Up</span>
                             </Link>

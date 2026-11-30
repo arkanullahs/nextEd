@@ -5,12 +5,13 @@ import CourseCard from './CourseCard';
 import { FaPlus, FaChalkboardTeacher, FaBook, FaUsers, FaClock } from 'react-icons/fa';
 import './TeacherDashboard.css';
 
+const apiUrl = process.env.REACT_APP_API_URL;
+
 const TeacherDashboard = () => {
     const [courses, setCourses] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
     const [showAddCourse, setShowAddCourse] = useState(false);
-    const apiUrl = process.env.REACT_APP_API_URL;
 
     useEffect(() => {
         fetchCourses();

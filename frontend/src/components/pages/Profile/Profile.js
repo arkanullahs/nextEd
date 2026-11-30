@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import './Profile.css';
 
 
+const apiUrl = process.env.REACT_APP_API_URL;
+
 const Profile = () => {
     const [user, setUser] = useState(null);
     const [isEditing, setIsEditing] = useState(false);
@@ -13,7 +15,6 @@ const Profile = () => {
         email: '',
         password: '',
     });
-    const apiUrl = process.env.REACT_APP_API_URL;
     const [userTier, setUserTier] = useState('');
 
     useEffect(() => {

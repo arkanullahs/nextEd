@@ -3,12 +3,13 @@ import axios from 'axios';
 import CourseList from './StudentCourseList';
 import './StudentDashboard.css';
 
+const apiUrl = process.env.REACT_APP_API_URL;
+
 const StudentDashboard = () => {
     const [courses, setCourses] = useState([]);
     const [enrolledCourses, setEnrolledCourses] = useState([]);
     const [loading, setLoading] = useState({ courses: true, enrolledCourses: true });
     const [error, setError] = useState(null);
-    const apiUrl = process.env.REACT_APP_API_URL;
 
     useEffect(() => {
         fetchCourses();

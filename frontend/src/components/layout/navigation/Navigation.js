@@ -8,6 +8,8 @@ import { faHome, faSignInAlt, faUserPlus, faSignOutAlt, faUser } from '@fortawes
 import logo from './logo3.png';
 import './Navigation.css';
 
+const apiUrl = process.env.REACT_APP_API_URL;
+
 const Navigation = () => {
     const [scrolling, setScrolling] = useState(false);
     const [isMobileView, setIsMobileView] = useState(window.innerWidth <= 767);
@@ -16,7 +18,6 @@ const Navigation = () => {
     const [userName, setUserName] = useState('');
     const history = useHistory();
     const location = useLocation();
-    const apiUrl = process.env.REACT_APP_API_URL;
 
     const handleScroll = () => {
         if (window.scrollY > 50) {

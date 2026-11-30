@@ -5,6 +5,8 @@ import ReactPlayer from 'react-player';
 import { FiClock, FiDollarSign, FiCheckCircle, FiArrowLeft, FiBook, FiAward } from 'react-icons/fi';
 import './StudentCourseDetails.css';
 
+const apiUrl = process.env.REACT_APP_API_URL;
+
 const CourseDetails = () => {
     const { courseId } = useParams();
     const [course, setCourse] = useState(null);
@@ -13,7 +15,6 @@ const CourseDetails = () => {
     const [videoUrl, setVideoUrl] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [activeLesson, setActiveLesson] = useState(0);
-    const apiUrl = process.env.REACT_APP_API_URL;
     const [liveRoomId, setLiveRoomId] = useState(null);
     const [unenrollOpen, setUnenrollOpen] = useState(false);
     const [confirmStep, setConfirmStep] = useState(1);
